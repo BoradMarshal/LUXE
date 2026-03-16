@@ -1,0 +1,47 @@
+<div class="profile-container" style="max-width: 800px; margin: 2rem auto; padding: 2rem; background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+    <div ng-if="successMessage" style="background: rgba(39, 174, 96, 0.1); border-left: 4px solid var(--success-color, #27ae60); padding: 1rem; margin-bottom: 2rem; color: var(--success-color, #27ae60); display: flex; align-items: center; gap: 1rem; border-radius: var(--radius-md);">
+        <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
+        <div style="font-weight: 500;">{{ successMessage }}</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 2rem; margin-bottom: 2rem;">
+        <div style="width: 100px; height: 100px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: bold;">
+            {{ (user.name || user.email).charAt(0).toUpperCase() }}
+        </div>
+        <div>
+            <h2 style="margin-bottom: 0.5rem">{{ user.name || user.email.split('@')[0] }}</h2>
+            <p style="color: var(--text-muted);"><i class="fas fa-envelope"></i> {{ user.email }}</p>
+        </div>
+    </div>
+    
+    <h3>Order History</h3>
+    <div ng-if="orders.length === 0" style="padding: 2rem; text-align: center; border: 1px dashed var(--border-color); border-radius: var(--radius-md); margin-top: 1rem;">
+        <p style="color: var(--text-muted);">You have no previous orders.</p>
+        <a href="#!/home" class="btn-primary" style="margin-top: 1rem; display: inline-block;">Start Shopping</a>
+    </div>
+    <div ng-if="orders.length > 0">
+        <div ng-repeat="order in orders | orderBy:'-date'" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <span style="font-weight: bold; color: var(--primary-color);">Order #{{order.id}}</span>
+                    <span style="color: var(--text-muted); font-size: 0.9rem; margin-left: 1rem;"><i class="fas fa-calendar-alt"></i> {{order.date | date:'medium'}}</span>
+                </div>
+                <div style="font-weight: bold; font-size: 1.1rem;">
+                    Total: ${{order.total | number:2}}
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <div ng-repeat="item in order.items" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img ng-src="{{item.image}}" alt="{{item.name}}" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--radius-sm);">
+                        <div>
+                            <div style="font-weight: 500;">{{item.name}}</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem;">Qty: {{item.quantity}} &times; ${{item.price | number:2}}</div>
+                        </div>
+                    </div>
+                    <span style="font-weight: 600;">${{(item.price * item.quantity) | number:2}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

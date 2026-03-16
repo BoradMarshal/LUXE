@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="ecommerceApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Premium E-Commerce</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+    <!-- App JS -->
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" ng-controller="NavController">
+        <div class="nav-container">
+            <a href="#!/home" class="logo">LUXE<span>.</span></a>
+            <div class="nav-links">
+                <a href="#!/home" ng-class="{active: isActive('/home')}">Shop</a>
+                <a href="#!/cart" ng-class="{active: isActive('/cart')}">
+                    <i class="fas fa-shopping-cart"></i> Cart 
+                    <span class="cart-count" ng-show="cartService.getCartCount() > 0">{{ cartService.getCartCount() }}</span>
+                </a>
+                <a href="#!/login" class="btn-outline" ng-class="{active: isActive('/login')}" ng-if="!authService.isLoggedIn()">Login</a>
+                <a href="#!/register" class="btn-primary" ng-if="!authService.isLoggedIn()">Sign Up</a>
+                
+                <a href="#!/profile" ng-class="{active: isActive('/profile')}" ng-if="authService.isLoggedIn()">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="javascript:void(0)" class="btn-outline" ng-click="logout()" style="margin-left: 0.5rem;" ng-if="authService.isLoggedIn()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content where views will be injected -->
+    <main class="main-content" ng-view></main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Luxe Premium E-Commerce. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

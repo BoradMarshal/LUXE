@@ -1,0 +1,30 @@
+<div class="home-page">
+    <div class="hero">
+        <h1>Elevate Your Lifestyle</h1>
+        <p>Discover our curated collection of premium products designed to bring elegance and functionality to your everyday life.</p>
+    </div>
+
+    <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" ng-model="searchTerm" placeholder="Search premium products...">
+    </div>
+
+    <div class="products-grid">
+        <div class="product-card" ng-repeat="product in products | filter:searchTerm">
+            <img ng-src="{{product.image}}" alt="{{product.name}}" class="product-image">
+            <div class="product-info">
+                <div class="product-category">{{product.category}}</div>
+                <h3 class="product-title">{{product.name}}</h3>
+                <div class="product-footer">
+                    <span class="product-price">${{product.price}}</span>
+                    <button class="btn-primary" ng-click="addToCart(product)">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div ng-show="(products | filter:searchTerm).length == 0" style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-muted);">
+            No products found matching "{{searchTerm}}".
+        </div>
+    </div>
+</div>

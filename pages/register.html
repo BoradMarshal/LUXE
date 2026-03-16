@@ -1,0 +1,51 @@
+<div class="auth-container">
+    <div class="auth-header">
+        <h2>Create an Account</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Join Luxe for exclusive premium products</p>
+    </div>
+
+    <form name="registerForm" ng-submit="register()" novalidate>
+        <div ng-show="registerError" class="error-message" style="margin-bottom: 1rem; text-align: center;">
+            Please fill in all required fields correctly.
+        </div>
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" ng-model="user.name" required placeholder="John Doe">
+            <span class="error-message" ng-show="(registerForm.$submitted || registerForm.name.$dirty) && registerForm.name.$invalid">
+                Name is required.
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" ng-model="user.email" required placeholder="you@example.com">
+            <span class="error-message" ng-show="(registerForm.$submitted || registerForm.email.$dirty) && registerForm.email.$invalid">
+                <span ng-show="registerForm.email.$error.required">Email is required.</span>
+                <span ng-show="registerForm.email.$error.email">Invalid email address.</span>
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" ng-model="user.password" required ng-minlength="6" placeholder="••••••••">
+            <span class="error-message" ng-show="(registerForm.$submitted || registerForm.password.$dirty) && registerForm.password.$invalid">
+                <span ng-show="registerForm.password.$error.required">Password is required.</span>
+                <span ng-show="registerForm.password.$error.minlength">Password must be at least 6 characters.</span>
+            </span>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" ng-model="user.confirmPassword" required placeholder="••••••••">
+            <span class="error-message" ng-show="(registerForm.$submitted || registerForm.confirmPassword.$dirty) && user.password !== user.confirmPassword">
+                Passwords do not match.
+            </span>
+        </div>
+
+        <button type="submit" class="btn-primary auth-btn">Create Account</button>
+    </form>
+
+    <div class="auth-links">
+        Already have an account? <a href="#!/login">Sign In</a>
+    </div>
+</div>
